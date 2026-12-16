@@ -1,6 +1,6 @@
 {
   "name": "@eddyskywalker/dsh-task-execution-seed",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Optional prompt-injection system-prompt extension for @eddyskywalker/dsh-chatgpt-subscription.",
   "type": "module",
   "license": "MIT",
@@ -14,8 +14,6 @@
   },
   "files": [
     "index.js",
-    "prompt-guidance.js",
-    "prompt-injection-boost.js",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
@@ -43,7 +41,7 @@
     "url": "https://github.com/Aa728848/dsh-task-execution-seed/issues"
   },
   "peerDependencies": {
-    "@eddyskywalker/dsh-chatgpt-subscription": ">=1.49.0"
+    "@eddyskywalker/dsh-chatgpt-subscription": ">=1.51.0"
   },
   "scripts": {
     "test": "node --test"
