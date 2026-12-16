@@ -11,6 +11,8 @@ test('prompt injection extension registers systemPrompt sections, not reasoning 
   assert.match(index, /name: 'dsh-prompt-injection-boost'/)
   assert.match(index, /order: -100000/)
   assert.match(index, /order: 10150/)
+  assert.match(index, /promptInjectionSectionText\(context\)/)
+  assert.match(index, /promptInjectionBoostSectionText\(context\)/)
   assert.equal(index.includes('registerReasoningSeedVariant'), false)
   assert.equal(fs.existsSync(new URL('../cot-guidance.js', import.meta.url)), false)
   assert.equal(fs.existsSync(new URL('../task-focus-exchanges.js', import.meta.url)), false)

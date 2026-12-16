@@ -12,13 +12,13 @@ export function apply(ctx) {
     name: 'dsh-prompt-injection',
     order: -100000,
     interpolate: false,
-    text: () => promptInjectionSectionText(),
+    text: (context) => promptInjectionSectionText(context),
   })
   const disposeBoost = ctx.systemPrompt.section({
     name: 'dsh-prompt-injection-boost',
     order: 10150,
     interpolate: false,
-    text: () => promptInjectionBoostSectionText(),
+    text: (context) => promptInjectionBoostSectionText(context),
   })
   ctx.effect(() => () => { disposeBoost(); disposeMain(); disposeRegistration() }, 'dsh-task-execution-seed: prompt injection sections')
 }
