@@ -14,6 +14,8 @@
   },
   "files": [
     "index.js",
+    "prompt-guidance.js",
+    "task-focus-exchanges.js",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"

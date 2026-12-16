@@ -15,6 +15,6 @@
 
 ## 开发
 
-本目录是独立包，可直接复制为 GitHub 仓库发布：`package.json` 的 `dsh.bundle.patch` 指向 `cordis.patch.yml`，入口 `index.js` 只调用主插件导出的 `activateTaskExecutionSeedExtension()`。
+本目录是独立包，可直接复制为 GitHub 仓库发布：`package.json` 的 `dsh.bundle.patch` 指向 `cordis.patch.yml`，入口 `index.js` 调用主插件导出的 `activateTaskExecutionSeedExtension()` 与 `registerReasoningSeedVariant()`；破甲提示词快照 `prompt-guidance.js` 与五条任务执行示范 `task-focus-exchanges.js` 全部只保存在本仓库，主项目不携带这些正文。
 
 MIT License.
