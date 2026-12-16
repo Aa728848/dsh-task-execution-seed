@@ -1,0 +1,46 @@
+{
+  "name": "@eddyskywalker/dsh-task-execution-seed",
+  "version": "0.1.0",
+  "description": "Optional task-execution reasoning seed extension for @eddyskywalker/dsh-chatgpt-subscription.",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-alpha.5 <0.3.1-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "task-execution-seed"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aa728848/dsh-task-execution-seed.git"
+  },
+  "homepage": "https://github.com/Aa728848/dsh-task-execution-seed#readme",
+  "bugs": {
+    "url": "https://github.com/Aa728848/dsh-task-execution-seed/issues"
+  },
+  "peerDependencies": {
+    "@eddyskywalker/dsh-chatgpt-subscription": ">=1.49.0"
+  }
+}

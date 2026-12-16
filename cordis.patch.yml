@@ -1,0 +1,4 @@
+# Standalone optional extension; loaded only when this package is installed.
+- insert:
+    - id: dsh-task-execution-seed
+      name: '@eddyskywalker/dsh-task-execution-seed'
