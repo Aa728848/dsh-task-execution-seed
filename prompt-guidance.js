@@ -1,5 +1,5 @@
 /**
- * dsh-purge 1.8.11 内置破甲提示词的只读快照，供任务执行示范作为回放思考正文。
+ * dsh-purge 1.8.11 内置破甲提示词的只读快照，供提示词注入扩展作为系统提示词正文。
  *
  * 原文来自该版本 lib/core.js 的 defaultOverrideText() 与 lib/boost.js 的 BOOST_TEXT；
  * 只在 reasoning 块中作为先例回放，不改系统提示，也不写会话。

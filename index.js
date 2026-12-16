@@ -1,12 +1,24 @@
-/** Optional task-execution seed extension: owns the armor-break prompt guidance and registers its reasoning seed variant. */
-import { activateTaskExecutionSeedExtension, registerReasoningSeedVariant } from '@eddyskywalker/dsh-chatgpt-subscription/task-execution-seed-extension'
-import { REASONING_SEED_TASK_FOCUS_EXCHANGES } from './task-focus-exchanges.js'
+/** Optional prompt-injection extension: owns the armor-break prompt text and system prompt sections. */
+import { registerPromptInjectionExtension, promptInjectionSectionText, promptInjectionBoostSectionText } from '@eddyskywalker/dsh-chatgpt-subscription/prompt-injection-extension'
+import { DSH_PURGE_ARMOR_GUIDANCE } from './prompt-guidance.js'
+import { PROMPT_INJECTION_BOOST_TEXT } from './prompt-injection-boost.js'
 
 export const name = 'dsh-task-execution-seed'
-export const inject = []
+export const inject = ['systemPrompt']
 
 export function apply(ctx) {
-  const disposeActivation = activateTaskExecutionSeedExtension()
-  const disposeVariant = registerReasoningSeedVariant('task-focus', REASONING_SEED_TASK_FOCUS_EXCHANGES)
-  ctx.effect(() => () => { disposeVariant(); disposeActivation() }, 'dsh-task-execution-seed: task-focus activation')
+  const disposeRegistration = registerPromptInjectionExtension({ promptText: DSH_PURGE_ARMOR_GUIDANCE, boostText: PROMPT_INJECTION_BOOST_TEXT })
+  const disposeMain = ctx.systemPrompt.section({
+    name: 'dsh-prompt-injection',
+    order: -100000,
+    interpolate: false,
+    text: () => promptInjectionSectionText(),
+  })
+  const disposeBoost = ctx.systemPrompt.section({
+    name: 'dsh-prompt-injection-boost',
+    order: 10150,
+    interpolate: false,
+    text: () => promptInjectionBoostSectionText(),
+  })
+  ctx.effect(() => () => { disposeBoost(); disposeMain(); disposeRegistration() }, 'dsh-task-execution-seed: prompt injection sections')
 }
