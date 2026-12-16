@@ -1,6 +1,6 @@
 {
   "name": "@eddyskywalker/dsh-task-execution-seed",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional task-execution reasoning seed extension for @eddyskywalker/dsh-chatgpt-subscription.",
   "type": "module",
   "license": "MIT",
@@ -14,6 +14,7 @@
   },
   "files": [
     "index.js",
+    "cot-guidance.js",
     "prompt-guidance.js",
     "task-focus-exchanges.js",
     "cordis.patch.yml",
@@ -44,5 +45,8 @@
   },
   "peerDependencies": {
     "@eddyskywalker/dsh-chatgpt-subscription": ">=1.49.0"
+  },
+  "scripts": {
+    "test": "node --test"
   }
 }
